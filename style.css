@@ -1,0 +1,948 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+  --green-bc: #4CAF50;
+  --orange-tr: #FF7000;
+  --blue-ct: #00CCFF;
+  --dark-bg: #05080a;
+  --glass-bg: rgba(10, 15, 20, 0.85);
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS E RESPONSIVIDADE
+   ========================================= */
+
+/* 1. Reset básico e Container */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block; /* Evita aquele espaço fantasma embaixo das imagens */
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px; /* Trava o tamanho máximo no PC para não esticar demais */
+  margin: 0 auto;
+}
+
+section {
+  padding: 80px 0; /* Respiro entre as seções */
+}
+
+/* Reduz o respiro no celular */
+@media (max-width: 768px) {
+  section { padding: 50px 0; }
+}
+
+/* =========================================
+   CABEÇALHO (HEADER)
+   ========================================= */
+.main-header {
+  background-color: #121212;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #ff6600;
+}
+
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Permite que o menu quebre de linha no celular se faltar espaço */
+  gap: 20px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* =========================================
+   HERO SECTION (BANNER PRINCIPAL)
+   ========================================= */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 coluna no celular */
+  gap: 40px;
+  align-items: center;
+}
+
+/* Quando a tela for maior que 992px (PC), divide em 2 colunas */
+@media (min-width: 992px) {
+  .grid-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Proporção perfeita para o vídeo do YouTube (16:9) */
+.video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9; /* CSS moderno para manter a proporção do vídeo */
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================
+   GRIDS (Benefícios, Equipe, Eventos, Avaliações)
+   ========================================= */
+/* A mágica acontece aqui: o auto-fit cria quantas colunas couberem, com no mínimo 280px de largura */
+.benefits-grid, 
+.owners-grid, 
+.events-grid, 
+.satisfaction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* Ajuste específico para as imagens dos cards não vazarem */
+.card-image img, 
+.owner-image img, 
+.imagemcampeonato img {
+  width: 100%;
+  object-fit: cover; /* Faz a imagem preencher o espaço sem distorcer */
+  border-radius: 8px 8px 0 0;
+}
+
+.owner-image img {
+  border-radius: 50%; /* Deixa as fotos do "Sobre" redondas */
+  aspect-ratio: 1 / 1;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+.owner-card {
+  text-align: center; /* Centraliza o texto e a imagem da equipe */
+}
+
+/* =========================================
+   FAQ (DÚVIDAS)
+   ========================================= */
+.faq-list {
+  max-width: 800px;
+  margin: 40px auto 0; /* Centraliza a lista de dúvidas */
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  background-color: #1a1a1a;
+  color: #fff;
+  border: 1px solid #333;
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 1.1rem;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background-color: #121212;
+  border-radius: 0 0 6px 6px;
+}
+
+.faq-item.active .faq-answer {
+  margin-bottom: 20px;
+}
+
+.faq-answer p {
+  padding: 15px 20px;
+  color: #b0b0b0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--dark-bg);
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+/* --- NOVO: Header Styles --- */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(5, 8, 10, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+}
+
+.logo img {
+  max-height: 100px;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--orange-tr);
+}
+
+/* Background Effects */
+.video-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+}
+
+.bg-asset {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.3) contrast(1.2);
+}
+
+.scanlines {
+  position: absolute;
+  width: 100%; height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+              linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+}
+
+/* Layout */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 450px;
+  gap: 60px;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 80px; /* Compensa o header fixo */
+}
+
+/* Typography */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 204, 255, 0.1);
+  color: var(--green-bc);
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.pulse {
+  width: 8px; height: 8px;
+  background: var(--blue-ct);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--blue-ct);
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.main-heading {
+  font-size: 4rem;
+  line-height: 1;
+  margin: 0 0 20px;
+  text-transform: uppercase;
+}
+
+.text-orange { color: var(--orange-tr); }
+
+.description {
+  font-size: 1.25rem;
+  color: #a1a1aa;
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+/* --- NOVO: Botão CTA --- */
+.cta-button {
+  display: inline-block;
+  background-color: var(--orange-tr);
+  color: #000;
+  padding: 18px 40px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(255, 112, 0, 0.4);
+  transition: all 0.2s ease;
+  margin-bottom: 40px;
+  border: 1px solid #ff8c33;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(255, 112, 0, 0.6);
+  background-color: #ff8c33;
+}
+
+.features-grid {
+  display: flex;
+  gap: 30px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  color: #000000;
+  background-color: #FF7000;
+  padding: 16px 24px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  border: 1px solid #ff8c33;
+  box-shadow: 0 4px 15px rgba(255, 112, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-2px);
+}
+
+.icon-svg { width: 24px; height: 24px; color: var(--blue-ct); }
+
+/* Form Container Styles */
+.form-container {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--orange-tr);
+  padding: 40px;
+  backdrop-filter: blur(12px);
+  position: relative;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 968px) {
+  .grid-layout { grid-template-columns: 1fr; padding: 120px 0 60px; }
+  .main-heading { font-size: 2.5rem; }
+  .nav-links { display: none; }
+  .header-flex { justify-content: center; }
+  .cta-button { width: 100%; text-align: center; box-sizing: border-box; }
+}
+
+/* --- SEÇÃO DE BENEFÍCIOS --- */
+.benefits-section {
+  padding: 100px 0;
+  /* Cria um degradê suave saindo do fundo da hero para a seção */
+  background: linear-gradient(to bottom, transparent, rgba(5, 8, 10, 0.95));
+  position: relative;
+  z-index: 1; /* Garante que fique acima dos efeitos de fundo */
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title {
+  font-size: 3rem;
+  color: #fff;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+.section-subtitle {
+  font-size: 1.25rem;
+  color: #a1a1aa;
+}
+
+.benefits-grid {
+  display: grid;
+  /* Cria um grid responsivo automático */
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.benefit-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Efeito Hover do Card */
+.benefit-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--orange-tr);
+  box-shadow: 0 10px 30px rgba(255, 112, 0, 0.15);
+}
+
+.card-image {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-bottom: 3px solid var(--orange-tr);
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Leve zoom na imagem quando passa o mouse no card */
+.benefit-card:hover .card-image img {
+  transform: scale(1.08);
+}
+
+.card-content {
+  padding: 30px 25px;
+}
+
+.card-content h3 {
+  color: var(--blue-ct);
+  font-size: 1.6rem;
+  margin: 0 0 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-content p {
+  color: #d4d4d8;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Ajustes Mobile */
+@media (max-width: 768px) {
+  .section-title { font-size: 2.2rem; }
+  .benefits-section { padding: 60px 0; }
+  .benefits-grid { gap: 20px; }
+}
+
+/* --- COMPORTAMENTO DE SCROLL DA PÁGINA --- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Compensa a altura do header fixo para não cobrir o título */
+}
+
+/* --- NOVO: CS2 Map Ticker --- */
+.map-ticker-wrapper {
+  background-color: var(--orange-tr);
+  color: #000;
+  padding: 12px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  z-index: 10;
+  border-top: 2px solid #ff8c33;
+  border-bottom: 2px solid #ff8c33;
+  box-shadow: 0 0 15px rgba(255, 112, 0, 0.3);
+}
+
+.map-ticker-content {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  /* A animação em si */
+  animation: ticker-scroll 30s linear infinite;
+}
+
+/* Pausa a animação se o usuário passar o mouse por cima */
+.map-ticker-wrapper:hover .map-ticker-content {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  display: inline-block;
+  padding: 0 40px;
+  position: relative;
+}
+
+/* Cria uma bolinha separadora entre os itens */
+.ticker-item::after {
+  content: '•';
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #000;
+  opacity: 0.5;
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); } /* Vai até a metade porque vamos duplicar o conteúdo no JS */
+}
+
+.map-ticker-wrapper {
+  background-color: var(--orange-tr);
+  color: #000 !important; /* Força o texto a ficar preto */
+  padding: 12px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  z-index: 10;
+  border-top: 2px solid #ff8c33;
+  border-bottom: 2px solid #ff8c33;
+  box-shadow: 0 0 15px rgba(255, 112, 0, 0.3);
+}
+
+/* --- BLOCO 3: SOBRE --- */
+.about-section {
+  padding: 100px 0;
+  background: rgba(5, 8, 10, 0.4);
+  position: relative;
+}
+
+.about-intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.owners-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.owner-card {
+  flex: 1;
+  min-width: 300px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  padding: 30px;
+  text-align: center;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.owner-card:hover {
+  border-bottom-color: var(--orange-tr);
+  transform: translateY(-5px);
+  background: rgba(20, 25, 30, 0.95);
+}
+
+.owner-image {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 3px solid var(--orange-tr);
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 112, 0, 0.2);
+}
+
+.owner-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.owner-info h3 {
+  font-size: 1.8rem;
+  margin: 0 0 5px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.owner-info .role {
+  display: block;
+  color: var(--blue-ct);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.owner-info p {
+  color: #a1a1aa;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Ajuste mobile para os cards ficarem em coluna */
+@media (max-width: 968px) {
+  .owners-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .owner-card {
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+/* --- BLOCO 4: DÚVIDAS FREQUENTES (FAQ) --- */
+.faq-section {
+  padding: 100px 0 150px;
+  background: linear-gradient(to top, transparent, rgba(5, 8, 10, 0.95));
+  position: relative;
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  margin-bottom: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+  padding: 25px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-transform: uppercase;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.faq-question:hover {
+  background: rgba(255, 112, 0, 0.05);
+  color: var(--orange-tr);
+}
+
+.faq-icon {
+  font-size: 1.8rem;
+  color: var(--orange-tr);
+  font-weight: 500;
+  transition: transform 0.3s ease;
+  line-height: 1;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.faq-answer p {
+  padding: 0 25px 25px;
+  color: #d4d4d8;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* FAQ Active State (Quando está aberto) */
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+  color: #fff;
+}
+
+.faq-item.active .faq-question {
+  color: var(--orange-tr);
+  border-bottom: 1px solid rgba(255, 112, 0, 0.2);
+  margin-bottom: 15px;
+}
+
+@media (max-width: 968px) {
+  .faq-question { font-size: 1.1rem; padding: 20px; }
+}
+
+@media (max-width: 768px) {
+  .faq-section { padding: 60px 0; }
+}
+/* --- Estilos para a Imagem do Campeonato --- */
+
+/* Container externo para controlar o tamanho máximo e centralizar */
+.imagemcampeonato-container {
+  width: 100%;
+  max-width: 550px; /* Impede que a imagem fique muito grande */
+  margin: 0 auto 25px auto; /* Centraliza horizontalmente e dá espaço inferior */
+  perspective: 1000px; /* Necessário para o efeito 3D do JS */
+}
+
+/* O container da imagem (retangular) */
+.imagemcampeonato {
+  position: relative;
+  width: 100%;
+  /* Define a proporção retangular (ex: 250px de altura para ~550px de largura) */
+  height: 250px; 
+  border-radius: 8px; /* Bordas levemente arredondadas, estilo CS2 */
+  overflow: hidden; /* Garante que nada saia das bordas */
+  border: 2px solid #333; /* Borda escura padrão */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Sombra pesada */
+  transition: transform 0.1s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  
+  /* Garante que o efeito JS funcione suavemente */
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* A imagem em si dentro do container */
+.imagemcampeonato img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Recorta a imagem para preencher o retângulo sem distorcer */
+  display: block;
+}
+
+/* Overlay sutil para dar um visual mais sombrio à imagem */
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 100%);
+  pointer-events: none; /* Deixa o mouse passar para o JS */
+}
+
+/* --- Efeitos de Hover (CSS puro para fallback) --- */
+.imagemcampeonato:hover {
+  border-color: #f97316; /* Laranja CS2 na borda */
+  box-shadow: 0 15px 40px rgba(249, 115, 22, 0.2); /* Brilho laranja sutil */
+}
+
+/* Ajuste rápido para o botão dentro do card de evento */
+.event-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   ESTILIZAÇÃO DA SEÇÃO DE SATISFAÇÃO
+   ========================================= */
+
+.satisfaction-section {
+    padding: 80px 0;
+    background-color: #121212; /* Fundo escuro padrão */
+    color: #ffffff;
+}
+
+.satisfaction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.testimonial-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 102, 0, 0.1); /* Borda sutil com tom laranja */
+    padding: 30px;
+    border-radius: 12px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-10px);
+    border-color: #ff6600; /* Laranja principal ao dar hover */
+    background: rgba(255, 102, 0, 0.02);
+}
+
+.rating-stars {
+    color: #ff6600;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.testimonial-text {
+    font-style: italic;
+    line-height: 1.6;
+    color: #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.testimonial-author {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: #ff6600;
+    display: block;
+}
+
+.satisfaction-action {
+    margin-top: 60px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    padding-top: 40px;
+}
+
+.satisfaction-action p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: #b0b0b0;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 768px) {
+    .satisfaction-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .satisfaction-section {
+        padding: 50px 20px;
+    }
+}
+
+/* =========================================
+   CORREÇÃO: CARDS DE BENEFÍCIOS
+   ========================================= */
+.benefit-card {
+  background-color: #1a1a1a; /* Fundo mais claro que o site para destacar */
+  border: 1px solid #333; /* Borda sutil */
+  border-radius: 8px;
+  overflow: hidden; /* Impede a imagem de vazar pelos cantos arredondados */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  border-color: #ff6600;
+}
+
+.card-image img {
+  width: 100%;
+  height: 200px; /* TRAVA A ALTURA: Isso impede a imagem de ficar gigante */
+  object-fit: cover; /* Corta o excesso da imagem sem amassar */
+}
+
+.card-content {
+  padding: 25px 20px; /* Dá um respiro para o texto não encostar nas bordas */
+  flex-grow: 1; /* Faz todos os cards ficarem com a mesma altura final */
+}
+
+.card-content h3 {
+  color: #ff6600;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+
+.card-content p {
+  color: #cccccc;
+  line-height: 1.5;
+}
+
+/* =========================================
+   CORREÇÃO: CARDS DE FUNDADORES (SOBRE)
+   ========================================= */
+.owner-card {
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 30px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.owner-card:hover {
+  transform: translateY(-5px);
+}
+
+.owner-image {
+  margin-bottom: 20px;
+}
+
+.owner-image img {
+  width: 140px; /* Reduz a foto para não tomar muito espaço */
+  height: 140px; /* Altura igual à largura para ficar perfeitamente redondo */
+  border-radius: 50%; /* Faz o círculo perfeito */
+  object-fit: cover;
+  border: 3px solid #ff6600; /* Uma borda laranja ao redor da foto para dar estilo */
+}
+
+.owner-info h3 {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+.owner-info .role {
+  display: block;
+  color: #ff6600;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.owner-info p {
+  color: #b0b0b0;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
